@@ -1,0 +1,303 @@
+/* ============================================================
+   VIETNAM 30/4 — FULL-SCREEN CINEMATIC SINGLE PAGE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:      #C8001A;
+  --gold:     #FFD700;
+  --gold-w:   #FFC200;
+  --gold-lt:  #FFF5B0;
+  --dark:     #0D0000;
+  --ease-out: cubic-bezier(0.16,1,0.3,1);
+}
+
+html, body { width:100%; height:100%; overflow:hidden; }
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  background: var(--dark);
+  color: #fff;
+  user-select: none;
+}
+
+/* ── CANVASES ── */
+#flag-canvas {
+  position: fixed; inset: 0;
+  width:100%; height:100%; z-index:0;
+}
+#fw-canvas {
+  position: fixed; inset: 0;
+  width:100%; height:100%; z-index:50;
+  pointer-events: none;
+}
+
+/* ── VIGNETTE ── */
+#vignette {
+  position: fixed; inset: 0; z-index:5; pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 70% at 50% 50%,
+      transparent 28%, rgba(5,0,0,.7) 100%),
+    linear-gradient(to bottom,
+      rgba(5,0,0,.5) 0%, transparent 18%,
+      transparent 74%, rgba(5,0,0,.6) 100%);
+}
+
+/* ── LIGHT RAYS ── */
+#light-rays {
+  position:fixed; inset:0; z-index:6;
+  pointer-events:none; overflow:hidden;
+}
+.ray {
+  position:absolute; top:0; left:50%;
+  width:4px; height:100vh;
+  transform-origin: top center;
+  background: linear-gradient(to bottom,
+    rgba(255,215,0,.16) 0%, rgba(255,100,0,.05) 50%, transparent 100%);
+  border-radius:999px; filter:blur(7px);
+}
+.ray:nth-child(1){transform:rotate(-36deg) translateX(-190px); animation:ray 8s  2s  ease-in-out infinite alternate;}
+.ray:nth-child(2){transform:rotate(-18deg) translateX(-85px);  animation:ray 11s 0s  ease-in-out infinite alternate;}
+.ray:nth-child(3){transform:rotate(0deg)   translateX(0px);    animation:ray 9s  4s  ease-in-out infinite alternate; width:7px;}
+.ray:nth-child(4){transform:rotate(18deg)  translateX(85px);   animation:ray 12s 1s  ease-in-out infinite alternate;}
+.ray:nth-child(5){transform:rotate(36deg)  translateX(190px);  animation:ray 7s  3s  ease-in-out infinite alternate;}
+@keyframes ray {
+  0%  {opacity:.25; filter:blur(7px);}
+  50% {opacity:.85; filter:blur(3px);}
+  100%{opacity:.15; filter:blur(9px);}
+}
+
+/* ── PARTICLES ── */
+#particles {position:fixed;inset:0;z-index:7;pointer-events:none;}
+.ptcl {
+  position:absolute; border-radius:50%;
+  animation: ptcl-rise var(--d,8s) var(--delay,0s) ease-in infinite;
+}
+@keyframes ptcl-rise {
+  0%   {transform:translateY(0) translateX(0) scale(1);         opacity:0;}
+  8%   {opacity:var(--op,.6);}
+  80%  {opacity:.12;}
+  100% {transform:translateY(-108vh) translateX(var(--dx,30px)) scale(.2); opacity:0;}
+}
+
+/* ── GLOW BURST (on-load) ── */
+#glow-burst {
+  position:fixed;inset:0;z-index:20;pointer-events:none;
+  background:radial-gradient(ellipse 55% 55% at 50% 50%,
+    rgba(255,175,0,.9), rgba(200,0,26,.7) 40%, transparent 70%);
+  opacity:0;
+  animation:burst 2.5s .25s var(--ease-out) forwards;
+}
+@keyframes burst {
+  0%  {opacity:0; transform:scale(.35);}
+  18% {opacity:1; transform:scale(1.08);}
+  45% {opacity:.5; transform:scale(1.04);}
+  72% {opacity:.12;}
+  100%{opacity:0; transform:scale(1.25);}
+}
+
+/* ── SCAN LINE ── */
+#scan-line {
+  position:fixed; left:0; right:0; height:2px; z-index:30;
+  pointer-events:none;
+  background:linear-gradient(to right,
+    transparent 0%, rgba(255,215,0,.3) 25%,
+    rgba(255,215,0,.7) 50%,
+    rgba(255,215,0,.3) 75%, transparent 100%);
+  animation: scan 6s 2.2s linear infinite; opacity:0;
+}
+@keyframes scan {
+  0%  {top:-2px; opacity:0;}
+  5%  {opacity:.9;}
+  92% {opacity:.55;}
+  100%{top:100vh; opacity:0;}
+}
+
+/* ── MAIN CONTENT ── */
+#main-content {
+  position:fixed; inset:0; z-index:40;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center;
+  padding: clamp(.5rem,2vh,1.2rem) 1.5rem;
+  gap: clamp(.28rem,.9vh,.7rem);
+}
+
+/* ── STAGGERED FADE IN ── */
+.fade-in-item {
+  opacity:0; transform:translateY(22px);
+  animation: fadein .85s calc(.7s + var(--i)*.16s) var(--ease-out) forwards;
+}
+@keyframes fadein { to {opacity:1; transform:translateY(0);} }
+
+/* ── TOP BADGE ── */
+#top-badge {
+  display:inline-flex; align-items:center; gap:.5rem;
+  font-size: clamp(.52rem,1.1vw,.72rem);
+  font-weight:700; letter-spacing:.2em; color:var(--gold);
+  border:1px solid rgba(255,215,0,.28);
+  padding:.35rem 1.1rem; border-radius:999px;
+  backdrop-filter:blur(8px);
+  background:rgba(255,215,0,.07);
+  text-shadow:0 0 18px rgba(255,215,0,.55);
+  box-shadow:0 0 18px rgba(255,215,0,.1), inset 0 0 10px rgba(255,215,0,.04);
+}
+.badge-star { animation: bstar 2s ease-in-out infinite alternate; }
+@keyframes bstar {
+  from {text-shadow:0 0 5px var(--gold);}
+  to   {text-shadow:0 0 18px var(--gold),0 0 36px rgba(255,215,0,.4);}
+}
+
+/* ── HEADLINE BLOCK ── */
+#headline {
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* 30/4 date */
+#date-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size: clamp(2.4rem,8.5vw,6.5rem);
+  font-weight:700; font-style:italic;
+  line-height:1; letter-spacing:-.02em;
+  color:var(--gold-w);
+  text-shadow:
+    0 0 35px rgba(255,210,0,.9),
+    0 0 90px rgba(255,170,0,.45),
+    0 0 180px rgba(200,100,0,.2);
+  animation:dglow 3s 2s ease-in-out infinite alternate;
+}
+@keyframes dglow {
+  from{text-shadow:0 0 35px rgba(255,210,0,.8),0 0 90px rgba(255,170,0,.4);}
+  to  {text-shadow:0 0 60px rgba(255,230,0,1),0 0 140px rgba(255,200,0,.7),0 0 280px rgba(200,100,0,.3);}
+}
+
+/* Divider */
+#separator-line {
+  width:clamp(90px,14vw,210px); height:1.5px;
+  margin:.2rem 0 .25rem;
+  background:linear-gradient(to right,
+    transparent, rgba(255,215,0,.8) 20%, #FFD700 50%,
+    rgba(255,215,0,.8) 80%, transparent);
+  position:relative;
+  animation:lshine 3s 2s ease-in-out infinite;
+}
+#separator-line::before {
+  content:'★';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:.8rem; color:var(--gold);
+  text-shadow:0 0 14px var(--gold), 0 0 28px rgba(255,215,0,.5);
+}
+@keyframes lshine {
+  0%,100%{opacity:.8;}
+  50%    {opacity:1; box-shadow:0 0 10px rgba(255,215,0,.45);}
+}
+
+/* Main title */
+#main-title {
+  display:flex; flex-direction:column;
+  line-height:1.2; letter-spacing:-.02em;
+}
+.title-line {
+  display:block;
+  font-family:'Be Vietnam Pro',sans-serif;
+  font-size: clamp(2.8rem,10.5vw,9rem);
+  font-weight:900; text-transform:uppercase;
+}
+.white-line {
+  color:#fff;
+  padding-bottom:.12em;
+  text-shadow:0 0 55px rgba(255,255,255,.28), 0 2px 4px rgba(0,0,0,.6);
+}
+.gold-line {
+  color:var(--gold);
+  text-shadow:
+    0 0 55px rgba(255,215,0,.85),
+    0 0 110px rgba(255,180,0,.5),
+    0 0 220px rgba(200,100,0,.22),
+    0 2px 4px rgba(0,0,0,.5);
+  animation:gglow 3s 2.5s ease-in-out infinite alternate;
+}
+@keyframes gglow {
+  from{text-shadow:0 0 55px rgba(255,215,0,.85),0 0 110px rgba(255,180,0,.5);}
+  to  {text-shadow:0 0 85px rgba(255,230,0,1),0 0 170px rgba(255,200,0,.8),0 0 280px rgba(200,100,0,.3);}
+}
+
+/* ── SUBTITLE ── */
+#subtitle {
+  font-size:clamp(.6rem,1.45vw,.88rem);
+  font-weight:300; letter-spacing:.22em;
+  color:rgba(255,255,255,.68);
+  text-shadow:0 0 18px rgba(255,255,255,.18);
+}
+
+/* ── QUOTE ── */
+#quote-wrap {
+  display:flex; align-items:center; gap:.45rem;
+}
+.q-mark {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.3rem,3.2vw,2.2rem);
+  color:var(--red); opacity:.55; line-height:1;
+}
+.q-text {
+  font-size:clamp(.6rem,1.3vw,.85rem);
+  font-weight:400; font-style:italic;
+  color:rgba(255,255,255,.6); letter-spacing:.04em;
+  max-width:40ch;
+}
+
+/* ── FLAG ROW ── */
+#flag-row {
+  display:flex; gap:.6rem;
+  font-size:clamp(1.1rem,2.4vw,1.65rem);
+  filter:drop-shadow(0 0 7px rgba(255,50,50,.4));
+  animation:ffloat 4s ease-in-out infinite;
+}
+@keyframes ffloat {
+  0%,100%{transform:translateY(0);}
+  50%    {transform:translateY(-4px);}
+}
+
+/* ── BUTTON ── */
+#fw-btn {
+  font-family:'Be Vietnam Pro',sans-serif;
+  font-size:clamp(.65rem,1.4vw,.88rem);
+  font-weight:800; letter-spacing:.12em;
+  color:#090000;
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold-w),var(--gold));
+  border:none; cursor:pointer;
+  padding:clamp(.55rem,1.3vh,.82rem) clamp(1.5rem,3.2vw,2.4rem);
+  border-radius:999px;
+  box-shadow:0 0 36px rgba(255,215,0,.6),0 0 72px rgba(255,170,0,.28),0 5px 22px rgba(0,0,0,.5);
+  transition:transform .22s var(--ease-out),box-shadow .22s;
+  position:relative; overflow:hidden;
+}
+#fw-btn::before {
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.45) 50%,transparent 100%);
+  transform:translateX(-100%);
+  animation:bshine 4s 3s ease-in-out infinite;
+}
+@keyframes bshine {
+  0%  {transform:translateX(-100%);}
+  28% {transform:translateX(100%);}
+  100%{transform:translateX(100%);}
+}
+#fw-btn:hover {
+  transform:scale(1.07);
+  box-shadow:0 0 65px rgba(255,215,0,.9),0 0 130px rgba(255,180,0,.5),0 8px 30px rgba(0,0,0,.6);
+}
+#fw-btn:active{transform:scale(.97);}
+
+/* ── RESPONSIVE — very short screens ── */
+@media (max-height:560px) {
+  #top-badge    { display:none; }
+  #quote-wrap   { display:none; }
+  #flag-row     { display:none; }
+  #date-text    { font-size:clamp(1.8rem,6vw,4rem); }
+  .title-line   { font-size:clamp(2.2rem,8vw,6rem); }
+}
+@media (max-width:400px) {
+  .q-text { display:none; }
+}

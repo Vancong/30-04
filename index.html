@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Kỷ niệm 51 năm Ngày Giải phóng miền Nam, thống nhất đất nước 30/4/1975 – 30/4/2026. Tự hào Việt Nam!" />
+  <title>30/4 – Tự Hào Việt Nam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,700;1,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- FLAG WAVE CANVAS (background) -->
+  <canvas id="flag-canvas"></canvas>
+
+  <!-- FIREWORKS CANVAS (overlay) -->
+  <canvas id="fw-canvas"></canvas>
+
+  <!-- CINEMATIC VIGNETTE + LIGHT RAYS -->
+  <div id="vignette"></div>
+  <div id="light-rays">
+    <div class="ray"></div>
+    <div class="ray"></div>
+    <div class="ray"></div>
+    <div class="ray"></div>
+    <div class="ray"></div>
+  </div>
+
+  <!-- FLOATING PARTICLES -->
+  <div id="particles"></div>
+
+  <!-- CENTER GLOW BURST (on load) -->
+  <div id="glow-burst"></div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- Top badge -->
+    <div id="top-badge" class="fade-in-item" style="--i:0">
+      <span class="badge-star">★</span>
+      <span>30/4 · 1975 — 2026 · 51 NĂM THỐNG NHẤT</span>
+      <span class="badge-star">★</span>
+    </div>
+
+    <!-- Headline -->
+    <div id="headline">
+      <div id="date-text" class="fade-in-item" style="--i:1">30/4</div>
+      <div id="separator-line" class="fade-in-item" style="--i:2"></div>
+      <h1 id="main-title" class="fade-in-item" style="--i:3">
+        <span class="title-line white-line">TỰ HÀO</span>
+        <span class="title-line gold-line">VIỆT NAM</span>
+      </h1>
+    </div>
+
+
+    <p id="subtitle" class="fade-in-item" style="--i:4">
+      Độc lập · Tự do · Hạnh phúc
+    </p>
+
+
+    <div id="quote-wrap" class="fade-in-item" style="--i:5">
+      <span class="q-mark">"</span>
+      <span class="q-text">Không có gì quý hơn Độc lập – Tự do</span>
+      <span class="q-mark">"</span>
+    </div>
+
+
+    <div id="flag-row" class="fade-in-item" style="--i:6">
+      <span>🇻🇳</span><span>🇻🇳</span><span>🇻🇳</span>
+    </div>
+
+    <button id="fw-btn" class="fade-in-item" style="--i:7" onclick="triggerFireworks()">
+      ★ Tự Hào Việt Nam ★
+    </button>
+
+  </main>
+
+
+  <div id="scan-line"></div>
+
+  <script src="flag.js"></script>
+  <script src="fireworks.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
